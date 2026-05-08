@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nesting Load Calculator</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Pipe nesting</p>
+          <h1>Nesting Load Calculator</h1>
+        </div>
+        <div class="summary-strip" aria-live="polite">
+          <div>
+            <span>Load type</span>
+            <strong id="loadTypeLabel">Trailer</strong>
+          </div>
+          <div>
+            <span>Raw fraction</span>
+            <strong id="rawFraction">0.00</strong>
+          </div>
+          <div>
+            <span>Loads required</span>
+            <strong id="totalLoads">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <label>
+          Load
+          <select id="transportMode">
+            <option value="trailer">Trailer load qty. (12 Mtr.)</option>
+            <option value="truck">Truck load qty. (6 Mtr.)</option>
+          </select>
+        </label>
+        <label>
+          Rounding
+          <select id="rounding">
+            <option value="ceil">Round up pipe pieces</option>
+            <option value="nearest">Nearest pipe piece</option>
+            <option value="exact_fraction">Exact pipe fraction</option>
+          </select>
+        </label>
+        <button type="button" id="sampleBtn">Load sample</button>
+        <button type="button" id="addRowBtn">Add row</button>
+        <button type="button" id="clearBtn">Clear</button>
+      </section>
+
+      <section class="sheet-panel">
+        <div class="panel-heading">
+          <h2>Order Input</h2>
+          <p>Paste or type rows like the sheet: PE100 PN6 DN90, PN, UOM, quantity in meters.</p>
+        </div>
+        <form id="orderForm">
+          <div class="sheet-wrap">
+            <table class="order-table">
+              <thead>
+                <tr>
+                  <th>S. No.</th>
+                  <th>Item Description (O.D.) DN</th>
+                  <th>PN</th>
+                  <th>UOM</th>
+                  <th>Qty</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td>Total</td>
+                  <td id="qtyTotal">0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">Calculate nesting</button>
+            <p id="message" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="visual-section">
+        <div class="section-heading">
+          <h2>Nesting Families</h2>
+          <div class="legend">
+            <span><i class="red"></i> Red only with red</span>
+            <span><i class="green"></i> Green only with green</span>
+            <span><i class="blue"></i> Blue only with blue</span>
+          </div>
+        </div>
+        <div class="visual-grid">
+          <div>
+            <h3>1 Down Nesting</h3>
+            <div id="oneDownVisual" class="chain-board"></div>
+          </div>
+          <div>
+            <h3>2 Down Nesting</h3>
+            <div id="twoDownVisual" class="chain-board"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <div class="section-heading">
+          <h2>Nesting Result</h2>
+          <p id="resultNote">Current DN nests only inside the immediate previous bigger DN in the same family.</p>
+        </div>
+        <div class="sheet-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>PN</th>
+                <th>Nesting</th>
+                <th>Family</th>
+                <th>DN</th>
+                <th>Input pieces</th>
+                <th>Nested inside bigger</th>
+                <th>Outer pipes</th>
+                <th>Load capacity</th>
+                <th>Load fraction</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="capacity-section">
+        <div class="section-heading">
+          <h2>Load Capacity Reference</h2>
+          <p>Truck uses 6-meter pipe pieces. Trailer uses 12-meter pipe pieces.</p>
+        </div>
+        <div class="capacity-grid">
+          <div>
+            <h3>Truck Load Qty. (6 Mtr.)</h3>
+            <div id="truckCapacity" class="capacity-table"></div>
+          </div>
+          <div>
+            <h3>Trailer Load Qty. (12 Mtr.)</h3>
+            <div id="trailerCapacity" class="capacity-table"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js?v=4"></script>
+  </body>
+</html>
+
+
+
